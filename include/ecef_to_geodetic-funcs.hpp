@@ -2056,7 +2056,6 @@ namespace geotransformCpp
 {
 
 constexpr int line_begin = __LINE__;
-//void Gcc_To_Gdc_Converter::Convert(int count, const Gcc_Coord_3d gcc[], Gdc_Coord_3d gdc[] )
 inline void ecef_to_geodetic(const double x, const double y, const double z,
                              double& lat_rad, double& lon_rad, double& ht) noexcept
 {
@@ -2314,7 +2313,6 @@ namespace geotransformCpp_customht
 #define USE_CUSTOM_HT
 
 constexpr int line_begin = __LINE__;
-//void Gcc_To_Gdc_Converter::Convert(int count, const Gcc_Coord_3d gcc[], Gdc_Coord_3d gdc[] )
 inline void ecef_to_geodetic(const double x, const double y, const double z,
                              double& lat_rad, double& lon_rad, double& ht) noexcept
 {
