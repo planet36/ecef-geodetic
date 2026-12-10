@@ -61,7 +61,7 @@ join -t ',' \
 # Select algorithms with good accuracy (mean dist err < 10 nm).
 # Change precision of output to 3 decimal places.
 awk -F ',' '$2 < 10 || NR == 1 {print $0}' "$OUTFILE" \
-    | numfmt --header=1 --delimiter=, --field=2- --format='%0.3f' \
+    | numfmt --header=1 --delimiter=, --field=2- --format='%0.3f' --round=nearest \
     > "$OUTFILE_FILTERED" || exit
 
 printf 'Created files:\n%q\n%q\n' "$OUTFILE" "$OUTFILE_FILTERED"
