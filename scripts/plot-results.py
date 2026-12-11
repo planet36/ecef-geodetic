@@ -312,7 +312,10 @@ def main() -> None:
         if args.output.lower().endswith('.svg'):
             plt.rcParams['svg.hashsalt'] = 'plot-results'
             metadata = {'Date': None}
-        fig.savefig(args.output, dpi=200, metadata=metadata)
+        try:
+            fig.savefig(args.output, dpi=200, metadata=metadata)
+        except OSError as e:
+            parser.error(f"{args.output}: {e.strerror}")
         print(f"Created file:\n{args.output}")
     else:
         plt.show()
