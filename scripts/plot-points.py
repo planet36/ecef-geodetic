@@ -154,11 +154,13 @@ class INPUT_DATA_FORMAT(Enum):
     ECEF = auto()
     GEODETIC = auto()
 
+# pylint: disable=too-many-statements
 def main(argv: list[str] | None = None) -> int:
 
     # pylint: disable=import-outside-toplevel
     import argparse
     import signal
+    import warnings
     from pathlib import Path
 
     if argv is None:
@@ -219,7 +221,14 @@ ECEF (W, Z) data is in meters.  Geodetic (latitude, height) data is in degrees a
     print_verbose(f'{args=}')
 
     # https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html
-    points = np.loadtxt(sys.stdin, ndmin=2)
+    try:
+        # An empty input is reported below, so numpy's own warning about it is noise.
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', UserWarning)
+            points = np.loadtxt(sys.stdin, ndmin=2)
+    except ValueError as e:
+        print_error(str(e))
+        return 1
 
     print_verbose(f'{points=}')
     print_verbose(f'{points.shape=}')
