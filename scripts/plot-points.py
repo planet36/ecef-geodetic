@@ -42,7 +42,7 @@ python3 scripts/plot-points.py -v -g --ell --evo --km
 
 __author__ = 'Steven Ward'
 __license__ = 'MPL-2.0'
-__version__ = '2026-10-10'
+__version__ = '2026-12-11'
 
 import sys
 from enum import Enum, auto, unique
