@@ -14,6 +14,7 @@ import argparse
 import csv
 import math
 import sys
+from collections.abc import Sequence
 from typing import Literal
 
 import matplotlib.pyplot as plt
@@ -67,6 +68,10 @@ LABEL_DIRECTIONS: tuple[Direction, ...] = (
 # The distances a label may sit at from its point, in points, in order of preference.  A
 # label beyond the first distance gets a leader line back to its point.
 LABEL_DISTANCES_PT = (8, 20, 34, 50, 70, 95)
+
+# Every placement the search tries, as a distance and a direction, in order of preference
+LABEL_SEARCH: tuple[tuple[int, Direction], ...] = tuple(
+    (dist_pt, d) for dist_pt in LABEL_DISTANCES_PT for d in LABEL_DIRECTIONS)
 
 # A point is more crowded the more points lie within this many typographic points of it.  The
 # labels of the most crowded points are placed first.
@@ -179,14 +184,13 @@ def place_labels(ax: Axes, names: list[str], xs: list[float], ys: list[float]) -
         extent = text.get_window_extent()
         (w, h) = (extent.width, extent.height)
 
-        search = [(dist_pt, d) for dist_pt in LABEL_DISTANCES_PT for d in LABEL_DIRECTIONS]
-        searches: tuple[list[tuple[int, Direction]], ...]
+        searches: tuple[Sequence[tuple[int, Direction]], ...]
         if names[i] in LABEL_OVERRIDES:
             (direction, ha, va, dist_pt) = LABEL_OVERRIDES[names[i]]
             # An override that leaves the axes falls back to the search.
-            searches = ([(dist_pt, (direction, ha, va))], search)
+            searches = ([(dist_pt, (direction, ha, va))], LABEL_SEARCH)
         else:
-            searches = (search,)
+            searches = (LABEL_SEARCH,)
 
         placements = []
         for candidates in searches:
