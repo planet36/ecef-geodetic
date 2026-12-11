@@ -116,9 +116,12 @@ def load_results(path: str) -> tuple[list[str], list[float], list[float]]:
     times_ns = []
 
     for r in rows:
-        # DictReader fills the fields missing from a short row with None.
+        # DictReader fills the fields missing from a short row with None, and it puts the
+        # extra fields of a long row under the key None.
         if None in r.values():
             raise ValueError(f"{r[NAME_COL]!r} has too few fields")
+        if None in r:
+            raise ValueError(f"{r[NAME_COL]!r} has too many fields")
         try:
             mean_err_nm = float(r[MEAN_ERR_COL])
             time_ns = float(r[TIME_COL])
