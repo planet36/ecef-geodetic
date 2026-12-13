@@ -5027,8 +5027,6 @@ COMMON_FIRST_DECLS
     ze = z - n * ht;
     sin_lat = z + ell.ep2 * ze;
     cos_lat = w;
-    // SDW: is this necessary?
-    sin_lat *= (1 - ell.f);
     //normalize(cos_lat, sin_lat);
 
     lat_rad = std::atan2(sin_lat, cos_lat);
