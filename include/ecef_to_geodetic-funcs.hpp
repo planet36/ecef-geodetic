@@ -7069,6 +7069,108 @@ const auto func_info = func_info_t(
 }
 // }}}
 
+namespace sudano_1997_x1
+// {{{
+{
+
+constexpr int max_iterations = 1;
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS_CHECKED
+
+    // SDW: The checked prologue handles the axis of rotation, where (A-6) and (A-7) are 0/0.
+    auto s = std::sin(std::atan(z / ((1 - ell.e2) * w))); // (A-2), (A-3)
+
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        // SDW: (A-4) has a / sqrt(1 - s^2), which omits e^2.
+        const auto Rn = ell.get_Rn(s); // (A-4)
+        const auto c = std::sqrt(1 - s * s); // (A-5)
+        const auto N = c * c * ((z + ell.e2 * Rn * s) * c - w * s); // (A-6)
+        const auto D = c * c * c * (ell.e2 * Rn / (1 - ell.e2 * s * s)) - w; // (A-7)
+        s -= N / D; // (A-8)
+    }
+
+    lat_rad = std::asin(s); // (A-9)
+
+    const auto cos_lat = cos_from_sin(s);
+    ht = ell.get_ht(w, z, s, cos_lat);
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ true,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Sudano 1997 (x1)",
+    /*.algo_author                 =*/ "J. Sudano",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
+);
+
+}
+// }}}
+
+namespace sudano_1997_x2
+// {{{
+{
+
+constexpr int max_iterations = 2;
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS_CHECKED
+
+    // SDW: The checked prologue handles the axis of rotation, where (A-6) and (A-7) are 0/0.
+    auto s = std::sin(std::atan(z / ((1 - ell.e2) * w))); // (A-2), (A-3)
+
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        // SDW: (A-4) has a / sqrt(1 - s^2), which omits e^2.
+        const auto Rn = ell.get_Rn(s); // (A-4)
+        const auto c = std::sqrt(1 - s * s); // (A-5)
+        const auto N = c * c * ((z + ell.e2 * Rn * s) * c - w * s); // (A-6)
+        const auto D = c * c * c * (ell.e2 * Rn / (1 - ell.e2 * s * s)) - w; // (A-7)
+        s -= N / D; // (A-8)
+    }
+
+    lat_rad = std::asin(s); // (A-9)
+
+    const auto cos_lat = cos_from_sin(s);
+    ht = ell.get_ht(w, z, s, cos_lat);
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ true,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Sudano 1997 (x2)",
+    /*.algo_author                 =*/ "J. Sudano",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
+);
+
+}
+// }}}
+
 namespace turner_2013
 // {{{
 {

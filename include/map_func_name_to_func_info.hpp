@@ -94,6 +94,8 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"shu_2010_customht_x2", shu_2010_customht_x2::func_info},
 {"sofair_2000", sofair_2000::func_info},
 {"sudano_1997", sudano_1997::func_info},
+{"sudano_1997_x1", sudano_1997_x1::func_info},
+{"sudano_1997_x2", sudano_1997_x2::func_info},
 {"turner_2013", turner_2013::func_info},
 {"vermeille_2004", vermeille_2004::func_info},
 {"vermeille_2004_customht", vermeille_2004_customht::func_info},
