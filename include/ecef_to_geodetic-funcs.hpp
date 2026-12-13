@@ -4015,8 +4015,8 @@ inline void ecef_to_geodetic(const double x, const double y, const double z,
 {
 COMMON_FIRST_DECLS
 
-    const auto r2 = w2 + z2;
-    const auto r = std::sqrt(w2 + z2); // geocentric distance, units of a
+    const auto r = std::sqrt(w2 + z2) / ell.a; // geocentric distance, units of a
+    const auto r2 = r * r;
     const auto lat_c = std::atan2(z, w); // geocentric latitude
 
     lat_rad = lat_c + ell.f * std::sin(2 * lat_c) / r + ell.f * ell.f *
