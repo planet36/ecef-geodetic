@@ -4930,9 +4930,8 @@ COMMON_FIRST_DECLS
     const auto beta = (w2 - ell.a2 * e4) / (1 - ell.e2); // (6)
 
     const auto q = 1 + 13.5 * z2 * (SQ(alpha) - SQ(beta)) / CB(z2 + beta); // (7)
-    const auto sqrt_q2m1 = std::sqrt(SQ(q) - 1 < 0 ? 0 : SQ(q) - 1);
-    const auto u = std::cbrt(q + sqrt_q2m1) + std::cbrt(q - sqrt_q2m1);
-    const auto t1 = (z2 + beta) / 12 * u - beta / 6 + z2 / 12; // (8)
+    const auto c = std::cbrt(q + std::sqrt(SQ(q) - 1 < 0 ? 0 : SQ(q) - 1));
+    const auto t1 = (z2 + beta) / 12 * (c + 1 / c) - beta / 6 + z2 / 12; // (8)
 
     const auto sqrt_t1 = std::sqrt(std::abs(t1));
     const auto rad = z2 / 4 - beta / 2 - t1 + alpha * z / (4 * sqrt_t1);
