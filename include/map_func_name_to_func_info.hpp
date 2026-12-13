@@ -42,6 +42,7 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"geotransformCpp", geotransformCpp::func_info},
 {"geotransformCpp_customht", geotransformCpp_customht::func_info},
 {"gersten_1961", gersten_1961::func_info},
+{"gersten_1961_customht", gersten_1961_customht::func_info},
 {"halley_x1", halley_x1::func_info},
 {"halley_x2", halley_x2::func_info},
 {"halley_quick_x1", halley_quick_x1::func_info},

@@ -2586,8 +2586,14 @@ COMMON_FIRST_DECLS
     // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
     lat_rad = std::atan2(sin_lat, cos_lat);
 
+#ifdef USE_CUSTOM_HT
+    // SDW: The original has -(0.25 * ell.e2 - e_) * s * s, but the series expansion in powers
+    // of e^2 gives a plus sign.
+    ht = r - ell.a + 0.5 * ell.a * ell.e2 * s * s * (1 + e_ + (0.25 * ell.e2 - e_) * s * s);
+#else
     normalize(cos_lat, sin_lat);
     ht = ell.get_ht(w, z, sin_lat, cos_lat);
+#endif
 }
 constexpr int line_end = __LINE__;
 
@@ -2607,6 +2613,63 @@ const auto func_info = func_info_t(
     /*.citation                    =*/ R"(R. H. Gersten, "Geodetic Sub-Latitude and Altitude of a Space Vehicle," Journal of the Astronautical Sciences, Vol. 8, No. 1, Spring 1961, pp. 28-29.)"
 );
 
+}
+// }}}
+
+namespace gersten_1961_customht
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    const auto r = std::sqrt(w2 + z2);
+    const auto e_ = ell.a * ell.e2 / r;
+    const auto c = w / r;
+    const auto s = z / r;
+
+    const auto cos_lat_lat_ = 1 - 0.5 * e_ * e_ * s * s * c * c;
+    // SDW: The original lacks the factor e_, without which the angle isn't small.
+    const auto sin_lat_lat_ = e_ * s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
+
+    auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
+    auto cos_lat = c * cos_lat_lat_ - s * sin_lat_lat_;
+
+    // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
+    lat_rad = std::atan2(sin_lat, cos_lat);
+
+#ifdef USE_CUSTOM_HT
+    // SDW: The original has -(0.25 * ell.e2 - e_) * s * s, but the series expansion in powers
+    // of e^2 gives a plus sign.
+    ht = r - ell.a + 0.5 * ell.a * ell.e2 * s * s * (1 + e_ + (0.25 * ell.e2 - e_) * s * s);
+#else
+    normalize(cos_lat, sin_lat);
+    ht = ell.get_ht(w, z, sin_lat, cos_lat);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Gersten 1961 (c.h.)",
+    /*.algo_author                 =*/ "R. H. Gersten",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "None",
+    /*.citation                    =*/ R"(R. H. Gersten, "Geodetic Sub-Latitude and Altitude of a Space Vehicle," Journal of the Astronautical Sciences, Vol. 8, No. 1, Spring 1961, pp. 28-29.)"
+);
+
+#undef USE_CUSTOM_HT
 }
 // }}}
 
