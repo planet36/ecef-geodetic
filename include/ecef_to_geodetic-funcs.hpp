@@ -2577,7 +2577,7 @@ COMMON_FIRST_DECLS
     const auto s = z / r;
 
     const auto cos_lat_lat_ = 1 - 0.5 * e_ * e_ * s * s * c * c;
-    // SDW: The original lacks the factor e_, without which the angle isn't small.
+    // SDW: Olson (1988) prints equation (3) without the factor e_, but his FORTRAN has it.
     const auto sin_lat_lat_ = e_ * s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
 
     auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
@@ -2587,8 +2587,8 @@ COMMON_FIRST_DECLS
     lat_rad = std::atan2(sin_lat, cos_lat);
 
 #ifdef USE_CUSTOM_HT
-    // SDW: The original has -(0.25 * ell.e2 - e_) * s * s, but the series expansion in powers
-    // of e^2 gives a plus sign.
+    // SDW: Olson (1988) prints equation (10) with -(0.25 * ell.e2 - e_) * s * s, but his
+    // FORTRAN has a plus sign.
     ht = r - ell.a + 0.5 * ell.a * ell.e2 * s * s * (1 + e_ + (0.25 * ell.e2 - e_) * s * s);
 #else
     normalize(cos_lat, sin_lat);
@@ -2633,7 +2633,7 @@ COMMON_FIRST_DECLS
     const auto s = z / r;
 
     const auto cos_lat_lat_ = 1 - 0.5 * e_ * e_ * s * s * c * c;
-    // SDW: The original lacks the factor e_, without which the angle isn't small.
+    // SDW: Olson (1988) prints equation (3) without the factor e_, but his FORTRAN has it.
     const auto sin_lat_lat_ = e_ * s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
 
     auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
@@ -2643,8 +2643,8 @@ COMMON_FIRST_DECLS
     lat_rad = std::atan2(sin_lat, cos_lat);
 
 #ifdef USE_CUSTOM_HT
-    // SDW: The original has -(0.25 * ell.e2 - e_) * s * s, but the series expansion in powers
-    // of e^2 gives a plus sign.
+    // SDW: Olson (1988) prints equation (10) with -(0.25 * ell.e2 - e_) * s * s, but his
+    // FORTRAN has a plus sign.
     ht = r - ell.a + 0.5 * ell.a * ell.e2 * s * s * (1 + e_ + (0.25 * ell.e2 - e_) * s * s);
 #else
     normalize(cos_lat, sin_lat);
