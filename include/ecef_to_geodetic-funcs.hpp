@@ -2561,6 +2561,12 @@ file:Gcc_To_Gdc_Converter.cpp)"
 }
 // }}}
 
+// The gersten_1961 functions follow Gersten's method as Olson (1988) gives it in equations
+// (1) through (12), with the corrections from the FORTRAN in his appendix.
+// D. K. Olson, "Calculation of Geodetic Coordinates from Earth-Centered, Earth-Fixed
+// Coordinates," Journal of Guidance, Control, and Dynamics, Vol. 11, No. 2, 1988,
+// pp. 188-190.  https://doi.org/10.2514/3.56461
+
 namespace gersten_1961
 // {{{
 {
