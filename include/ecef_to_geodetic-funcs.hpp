@@ -2587,9 +2587,7 @@ COMMON_FIRST_DECLS
     auto sin_lat = s2;
     auto cos_lat = c2;
 
-    if (z < 0)
-        sin_lat = -sin_lat;
-
+    // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
     lat_rad = std::atan2(sin_lat, cos_lat);
 
     normalize(cos_lat, sin_lat);
