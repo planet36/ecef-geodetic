@@ -4933,9 +4933,10 @@ COMMON_FIRST_DECLS
     const auto c = std::cbrt(q + std::sqrt(SQ(q) - 1 < 0 ? 0 : SQ(q) - 1));
     const auto t1 = (z2 + beta) / 12 * (c + 1 / c) - beta / 6 + z2 / 12; // (8)
 
-    const auto sqrt_t1 = std::sqrt(std::abs(t1));
+    // All three square roots in (9) have the same sign as z.
+    const auto sqrt_t1 = std::copysign(std::sqrt(std::abs(t1)), z);
     const auto rad = z2 / 4 - beta / 2 - t1 + alpha * z / (4 * sqrt_t1);
-    auto sin_lat = z / 2 + sqrt_t1 + std::sqrt(rad); // (9)
+    auto sin_lat = z / 2 + sqrt_t1 + std::copysign(std::sqrt(rad), z); // (9)
     auto cos_lat = w;
 
     lat_rad = std::atan2(sin_lat, cos_lat);
