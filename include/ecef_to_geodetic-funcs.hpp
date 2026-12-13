@@ -7445,8 +7445,6 @@ COMMON_FIRST_DECLS
 
     const auto r = std::sqrt(w2 + z2);
     const auto h0 = r - ell.b;
-    // SDW: these do not work
-    //const auto lat0 = std::atan2(z, r - w);
     const auto lat0 = 2 * std::atan2(r - w, z);
 
     ht += h0;
@@ -7454,14 +7452,11 @@ COMMON_FIRST_DECLS
 
     const auto cos_lat0 = std::cos(lat0);
     const auto cos2_lat0 = cos_lat0 * cos_lat0;
-    //const auto cos3_lat0 = CB(cos_lat0);
     const auto cos4_lat0 = POW4(cos_lat0);
-    //const auto cos5_lat0 = POW5(cos_lat0);
     const auto cos6_lat0 = POW6(cos_lat0);
 
     const auto h0pb = h0 + ell.b;
     const auto h0mb = h0 - ell.b;
-    //const auto h0p3b = h0 + 3 * ell.b;
     const auto h0m3b = h0 - 3 * ell.b;
 
     const auto sin_2lat0 = std::sin(2 * lat0);
