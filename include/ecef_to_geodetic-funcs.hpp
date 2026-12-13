@@ -7008,8 +7008,10 @@ COMMON_FIRST_DECLS
 
     const auto a_0 = z4;
     const auto a_1 = -2 * ell.a2 * SQ(e2) * z2 - 2 * w2 * z2 - 2 * z4 - 2 * e2 * z4;
-    const auto a_2 = a4 * POW4(e2) - 2 * a2 * e2 * w2 + w4 + 4 * a2 * SQ(e2) * z2 + 2 * a2 * CB(e2) * z2
-        + 2 * w2 * z2 + 4 * e2 * w2 * z2 + z4 + 4 * e2 * z4 + SQ(e2) * z4;
+    // SDW: The paper's a_2 has -2 * a2 * e2 * w2, which doesn't follow from (13).
+    const auto a_2 = a4 * POW4(e2) - 2 * a2 * SQ(e2) * w2 + w4 + 4 * a2 * SQ(e2) * z2
+        + 2 * a2 * CB(e2) * z2 + 2 * w2 * z2 + 4 * e2 * w2 * z2 + z4 + 4 * e2 * z4
+        + SQ(e2) * z4;
     const auto a_3 = -2 * a4 * POW4(e2) + 2 * a2 * SQ(e2) * w2 + 2 * a2 * CB(e2) * w2 - 2 * e2 * w4
         -2 * a2 * SQ(e2) * z2 - 4 * a2 * CB(e2) * z2 - 4 * e2 * w2 * z2 - 2 * SQ(e2) * w2 * z2
         -2 * e2 * z4 - 2 * SQ(e2) * z4;
