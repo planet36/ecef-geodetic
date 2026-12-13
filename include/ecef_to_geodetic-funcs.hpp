@@ -7469,13 +7469,16 @@ COMMON_FIRST_DECLS
 
     const auto C1 = -4 * CB(h0) + 37 * CB(ell.b) - 66 * ell.b2 * h0 + 33 * ell.b * h0 * h0;
     const auto C2 = CB(h0) - 31 * CB(ell.b) + 75 * ell.b2 * h0 - 33 * ell.b * h0 * h0;
-    const auto C3 = 3 * ell.b * (ell.b2 + 3 * h0 * h0 - 6 * ell.b * h0);
+    // SDW: Table 1 has 3 * h0 * h0 here, which doesn't satisfy (6) at O(p^3).
+    const auto C3 = 3 * ell.b * (ell.b2 + h0 * h0 - 6 * ell.b * h0);
     const auto C4 = 139 * CB(ell.b) - 5 * CB(h0) + 49 * ell.b * h0 * h0 - 143 * ell.b2 * h0;
     const auto C5 = CB(h0) - 127 * CB(ell.b) + 163 * ell.b2 * h0 - 45 * ell.b * h0 * h0;
     const auto C6 = 4 * ell.b * (-10 * ell.b * h0 + h0 * h0 + 5 * ell.b2);
     const auto C7 = 4 * POW4(h0) + 118 * POW4(ell.b) + 198 * ell.b2 * h0 * h0 - 266 * CB(ell.b) * h0 - 54 * ell.b * CB(h0);
     const auto C8 = -155 * POW4(ell.b) - 2 * POW4(h0) + 67 * ell.b * CB(h0) + 421 * CB(ell.b) * h0 - 315 * ell.b2 * h0 * h0;
-    const auto C9 = 49 * POW4(ell.b) - 15 * ell.b * CB(h0) - 185 * CB(ell.b) * h0 + 135 * CB(ell.b) * h0 * h0;
+    // SDW: Table 1 has 135 * b^3 * h0^2, whose degree is 5 instead of 4.
+    const auto C9 = 49 * POW4(ell.b) - 15 * ell.b * CB(h0) - 185 * CB(ell.b) * h0
+        + 135 * ell.b2 * h0 * h0;
     const auto C10 = 2 * ell.b2 * (10 * ell.b * h0 - 5 * h0 * h0 - ell.b2);
 
     const auto h1 = -ell.b * cos2_lat0;
