@@ -7021,15 +7021,20 @@ COMMON_FIRST_DECLS
     const auto b_1 = 2 * CB(a_2) - 9 * a_1 * a_2 * a_3 + 27 * a_0 * SQ(a_3) + 27 * SQ(a_1) * a_4 - 72 * a_0 * a_2 * a_4;
     const auto b_2 = SQ(a_2) - 3 * a_1 * a_3 + 12 * a_0 * a_4;
     const auto b_3 = std::cbrt(b_1 + std::sqrt(SQ(b_1) - 4 * CB(b_2)));
+
+    // SDW: In b_4 and b_5, the paper writes cbrt(2 * b_2) for cbrt(2) * b_2 and
+    // 3 * cbrt(2 * a_4) for 3 * cbrt(2) * a_4.  It also gives the cbrt(2) * b_2 term of b_5 a
+    // plus sign.  These follow the general solution of the quartic instead.
+    constexpr auto cbrt2 = std::cbrt(2.0);
     const auto b_4 = std::sqrt(
             SQ(a_3) / (4 * SQ(a_4))
             - 2 * a_2 / (3 * a_4)
-            + std::cbrt(2 * b_2) / (3 * a_4 * b_3)
-            + b_3 / (3 * std::cbrt(2 * a_4)));
+            + cbrt2 * b_2 / (3 * a_4 * b_3)
+            + b_3 / (3 * cbrt2 * a_4));
     const auto b_5 = SQ(a_3) / (2 * SQ(a_4))
         - 4 * a_2 / (3 * a_4)
-        + std::cbrt(2 * b_2) / (3 * a_4 * b_3)
-        - b_3 / (3 * std::cbrt(2 * a_4))
+        - cbrt2 * b_2 / (3 * a_4 * b_3)
+        - b_3 / (3 * cbrt2 * a_4)
         + (CB(a_3) - 4 * a_2 * a_3 * a_4 + 8 * a_1 * SQ(a_4)) / (4 * CB(a_4) * b_4);
 
     const auto s2 = std::sqrt(b_5) / 2 - a_3 / (4 * a_4) - b_4 / 2;
