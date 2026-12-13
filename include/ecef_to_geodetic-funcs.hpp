@@ -4992,40 +4992,22 @@ COMMON_FIRST_DECLS
 
     const auto r = std::sqrt(w2 + z2);
 
-    double ze = 0;
-    double we_N = 0;
-    double m = 0;
-    double n = 0;
-    double r_ = 0;
-    double s = 0;
-    double t = 0;
-    double sin_lat = 0;
-    double cos_lat = 0;
+    double ze = ell.b * z / r;
 
-    ze = ell.b * z / r;
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        const auto we_N = fast_hypot(w, z + ell.ep2 * ze);
+        const auto m = w / we_N;
+        const auto n = (z + ell.ep2 * ze) / we_N;
+        const auto r_ = m * m + n * n / (1 - ell.e2);
+        const auto s = m * w + n * z / (1 - ell.e2);
+        const auto t = w2 + z2 / (1 - ell.e2) - ell.a2;
+        ht = (s - std::sqrt(s * s - r_ * t)) / r_;
+        ze = z - n * ht;
+    }
 
-    we_N = fast_hypot(w, z + ell.ep2 * ze);
-    m = w / we_N;
-    n = (z + ell.ep2 * ze) / we_N;
-    r_ = m * m + n * n / (1 - ell.e2);
-    s = m * w + n * z / (1 - ell.e2);
-    t = w2 + z2 / (1 - ell.e2) - ell.a2;
-    ht = (s - std::sqrt(s * s - r_ * t)) / r_;
-
-    // (i = 1)
-    ze = z - n * ht;
-
-    we_N = fast_hypot(w, z + ell.ep2 * ze);
-    m = w / we_N;
-    n = (z + ell.ep2 * ze) / we_N;
-    r_ = m * m + n * n / (1 - ell.e2);
-    s = m * w + n * z / (1 - ell.e2);
-    t = w2 + z2 / (1 - ell.e2) - ell.a2;
-    ht = (s - std::sqrt(s * s - r_ * t)) / r_;
-
-    ze = z - n * ht;
-    sin_lat = z + ell.ep2 * ze;
-    cos_lat = w;
+    const auto sin_lat = z + ell.ep2 * ze;
+    const auto cos_lat = w;
 
     lat_rad = std::atan2(sin_lat, cos_lat);
 }
@@ -5039,6 +5021,60 @@ const auto func_info = func_info_t(
     /*.needs_code_for_corner_cases =*/ false,
     /*.ilog10_mean_dist_err        =*/ 99,
     /*.display_name                =*/ "Pollard 2002 height (x1)",
+    /*.algo_author                 =*/ "J. Pollard",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
+);
+
+}
+// }}}
+
+namespace pollard_2002_ht_x2
+// {{{
+{
+
+constexpr int max_iterations = 2;
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    const auto r = std::sqrt(w2 + z2);
+
+    double ze = ell.b * z / r;
+
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        const auto we_N = fast_hypot(w, z + ell.ep2 * ze);
+        const auto m = w / we_N;
+        const auto n = (z + ell.ep2 * ze) / we_N;
+        const auto r_ = m * m + n * n / (1 - ell.e2);
+        const auto s = m * w + n * z / (1 - ell.e2);
+        const auto t = w2 + z2 / (1 - ell.e2) - ell.a2;
+        ht = (s - std::sqrt(s * s - r_ * t)) / r_;
+        ze = z - n * ht;
+    }
+
+    const auto sin_lat = z + ell.ep2 * ze;
+    const auto cos_lat = w;
+
+    lat_rad = std::atan2(sin_lat, cos_lat);
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Pollard 2002 height (x2)",
     /*.algo_author                 =*/ "J. Pollard",
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",

@@ -78,6 +78,7 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"ozone_1985", ozone_1985::func_info},
 {"paul_1973", paul_1973::func_info},
 {"pollard_2002_ht_x1", pollard_2002_ht_x1::func_info},
+{"pollard_2002_ht_x2", pollard_2002_ht_x2::func_info},
 {"pollard_2002_naive_x1", pollard_2002_naive_x1::func_info},
 {"pollard_2002_naive_x2", pollard_2002_naive_x2::func_info},
 {"pollard_2002_newton_x1", pollard_2002_newton_x1::func_info},
