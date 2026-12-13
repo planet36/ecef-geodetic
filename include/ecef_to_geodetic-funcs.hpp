@@ -2580,24 +2580,14 @@ COMMON_FIRST_DECLS
     // SDW: The original lacks the factor e_, without which the angle isn't small.
     const auto sin_lat_lat_ = e_ * s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
 
-    const auto s2 = s * cos_lat_lat_ + c * sin_lat_lat_;
-    const auto c2 = c * cos_lat_lat_ - s * sin_lat_lat_;
-
-    // SDW: taking the sqrt doesn't help
-    auto sin_lat = s2;
-    auto cos_lat = c2;
+    auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
+    auto cos_lat = c * cos_lat_lat_ - s * sin_lat_lat_;
 
     // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
     lat_rad = std::atan2(sin_lat, cos_lat);
 
     normalize(cos_lat, sin_lat);
     ht = ell.get_ht(w, z, sin_lat, cos_lat);
-/*
-#ifdef USE_CUSTOM_HT
-    ht = r - ell.a + 0.5 * ell.a * ell.e2 * s * s * (1 + e_ - (0.25 * ell.e2 - e_) * s * s);
-#else
-#endif
-*/
 }
 constexpr int line_end = __LINE__;
 
