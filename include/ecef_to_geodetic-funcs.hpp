@@ -5007,9 +5007,9 @@ COMMON_FIRST_DECLS
 
     we_N = fast_hypot(w, z + ell.ep2 * ze);
     m = w / we_N;
-    n = z / we_N;
+    n = (z + ell.ep2 * ze) / we_N;
     r_ = m * m + n * n / (1 - ell.e2);
-    s = m * w + z / (1 - ell.e2);
+    s = m * w + n * z / (1 - ell.e2);
     t = w2 + z2 / (1 - ell.e2) - ell.a2;
     ht = (s - std::sqrt(std::abs(s * s - r_ * t))) / r_;
 
@@ -5018,9 +5018,9 @@ COMMON_FIRST_DECLS
 
     we_N = fast_hypot(w, z + ell.ep2 * ze);
     m = w / we_N;
-    n = z / we_N;
+    n = (z + ell.ep2 * ze) / we_N;
     r_ = m * m + n * n / (1 - ell.e2);
-    s = m * w + z / (1 - ell.e2);
+    s = m * w + n * z / (1 - ell.e2);
     t = w2 + z2 / (1 - ell.e2) - ell.a2;
     ht = (s - std::sqrt(std::abs(s * s - r_ * t))) / r_;
 
