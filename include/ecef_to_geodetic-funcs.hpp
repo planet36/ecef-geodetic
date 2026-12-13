@@ -3211,6 +3211,345 @@ const auto func_info = func_info_t(
 }
 // }}}
 
+// Hedgley (1976) solves the quartic (7) in the Lagrange multiplier with Ferrari's method, which
+// loses most of its digits to cancellation in double.  Where the resolvent cubic has one real
+// root, A2 can come out near 6E-10 from terms near 4, and QUART then returns the wrong root or
+// misses the right one.  So the hedgley_1976 functions stay inaccurate.
+
+namespace hedgley_1976
+// {{{
+{
+
+template <std::floating_point T>
+int quart(T R[5], T root[4]) noexcept
+{
+    int NI = 0;
+
+    for (int J = 0; J < 5; ++J)
+        R[J] /= R[4];
+    const auto B = R[3];
+    const auto C = R[2];
+    const auto D = R[1];
+    const auto E = R[0];
+
+    const auto B1 = -C;
+    const auto C1 = B * D - 4 * E;
+    const auto D1 = -SQ(B) * E + 4 * C * E - SQ(D);
+
+    const auto P = C1 - SQ(B1) / 3;
+    const auto Q = D1 - B1 * C1 / 3 + 2 * CB(B1) / 27;
+
+    const auto DELT = 18 * B1 * C1 * D1 - 4 * CB(B1) * D1 + SQ(B1 * C1);
+    const auto DELV = -4 * CB(C1) - 27 * SQ(D1);
+    const auto DEL = DELT + DELV;
+
+    T Y;
+    if (DEL < 0)
+    {
+        const auto RS = std::abs(CB(P / 3) + SQ(Q / 2));
+        auto A = -Q / 2 + std::sqrt(RS);
+        auto W = -Q / 2 - std::sqrt(RS);
+        A = std::copysign(std::pow(std::abs(A), T{1} / 3), A);
+        W = std::copysign(std::pow(std::abs(W), T{1} / 3), W);
+        Y = A + W - B1 / 3;
+    }
+    else
+    {
+        const auto TN = std::sqrt(std::abs(-4 * P / 3));
+        auto COS3A = T{-0.5} * Q * std::pow(-3 / P, T{1.5});
+        if (std::abs(COS3A) > 1)
+            COS3A = std::copysign(T{1}, COS3A);
+        Y = TN * std::cos(std::acos(COS3A) / 3) - B1 / 3;
+    }
+
+    auto A2 = SQ(B) / 4 - C + Y;
+    const auto B2 = B * Y / 2 - D;
+    const auto C2 = SQ(Y) / 4 - E;
+
+    T DX1, DX2, DEL1, DEL2;
+    if (A2 == 0)
+    {
+        DEL1 = SQ(B / 2) - 4 * (Y / 2 - std::sqrt(C2));
+        DEL2 = SQ(B / 2) - 4 * (Y / 2 + std::sqrt(C2));
+        DX1 = B / 2;
+        DX2 = B / 2;
+    }
+    else
+    {
+        A2 = std::abs(A2);
+        const auto AM = std::sqrt(A2);
+        const auto AN = B2 / (2 * AM);
+        DX1 = B / 2 - AM;
+        DX2 = B / 2 + AM;
+        DEL1 = SQ(B / 2 - AM) - 4 * (Y / 2 - AN);
+        DEL2 = SQ(B / 2 + AM) - 4 * (Y / 2 + AN);
+    }
+
+    if (DEL1 >= 0)
+    {
+        root[NI++] = -DX1 / 2 + std::sqrt(DEL1) / 2;
+        root[NI++] = -DX1 / 2 - std::sqrt(DEL1) / 2;
+    }
+    if (DEL2 >= 0)
+    {
+        root[NI++] = -DX2 / 2 + std::sqrt(DEL2) / 2;
+        root[NI++] = -DX2 / 2 - std::sqrt(DEL2) / 2;
+    }
+    return NI;
+}
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    // Normalize in units of a.
+    constexpr double A = 1;
+    constexpr double B = ell.b / ell.a;
+    const auto X0 = x / ell.a;
+    const auto Y0 = y / ell.a;
+    const auto Z0 = z / ell.a;
+
+    // the coefficients of the quartic (7) in ascending order
+    double R[5];
+    R[4] = 1 / SQ(A * B);
+    R[3] = -2 * (1 / SQ(A) + 1 / SQ(B));
+    R[2] = 4 + SQ(B / A) + SQ(A / B) - SQ(X0 / B) - SQ(Y0 / B) - SQ(Z0 / A);
+    R[1] = 2 * (SQ(X0) + SQ(Y0) + SQ(Z0)) - 2 * (SQ(A) + SQ(B));
+    R[0] = SQ(A * B) - SQ(X0 * B) - SQ(Y0 * B) - SQ(Z0 * A);
+
+    double root[4];
+    const int NI = quart(R, root);
+
+    // Keep the point on the ellipsoid that is closest to the target.
+    double PS = 1E30;
+    double XJ = 0;
+    double YJ = 0;
+    double ZJ = 0;
+    for (int J = 0; J < NI; ++J)
+    {
+        const auto V = root[J];
+        const auto X2 = X0 * SQ(A) / (SQ(A) - V); // (8)
+        const auto Y2 = Y0 * SQ(A) / (SQ(A) - V); // (9)
+        const auto Z2 = Z0 * SQ(B) / (SQ(B) - V); // (10)
+        const auto XA = -X0 * V / (SQ(A) - V);
+        const auto YA = -Y0 * V / (SQ(A) - V);
+        const auto ZA = -Z0 * V / (SQ(B) - V);
+        const auto U = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
+        if (U > PS)
+            continue;
+        PS = U;
+        XJ = X2;
+        YJ = Y2;
+        ZJ = Z2;
+    }
+
+    const auto D = std::sqrt(SQ(XJ) + SQ(YJ));
+    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), Z0); // (14)
+
+#ifdef USE_CUSTOM_HT
+    const auto sin_lat = std::sin(lat_rad);
+    const auto EX = ell.a / std::sqrt(std::abs(1 - ell.e2 * SQ(sin_lat)));
+    if (std::abs(sin_lat) > 0.1)
+        ht = z / sin_lat - EX * (1 - ell.e2);
+    else if (std::abs(std::cos(lon_rad)) > 0.1)
+        ht = x / (std::cos(lat_rad) * std::cos(lon_rad)) - EX;
+    else
+        ht = y / (std::cos(lat_rad) * std::sin(lon_rad)) - EX;
+#else
+    ht = ell.get_ht(w, z, lat_rad);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 77;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Hedgley 1976",
+    /*.algo_author                 =*/ "D. R. Hedgley, Jr.",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "Fortran",
+    /*.url                         =*/ "https://ntrs.nasa.gov/citations/19760012748",
+    /*.citation                    =*/ R"(Hedgley, D. R., Jr. (1976). An exact transformation from geocentric to geodetic coordinates for nonzero altitudes (NASA Technical Report R-458). NASA Flight Research Center.)"
+);
+
+}
+// }}}
+
+namespace hedgley_1976_customht
+// {{{
+{
+#define USE_CUSTOM_HT
+
+template <std::floating_point T>
+int quart(T R[5], T root[4]) noexcept
+{
+    int NI = 0;
+
+    for (int J = 0; J < 5; ++J)
+        R[J] /= R[4];
+    const auto B = R[3];
+    const auto C = R[2];
+    const auto D = R[1];
+    const auto E = R[0];
+
+    const auto B1 = -C;
+    const auto C1 = B * D - 4 * E;
+    const auto D1 = -SQ(B) * E + 4 * C * E - SQ(D);
+
+    const auto P = C1 - SQ(B1) / 3;
+    const auto Q = D1 - B1 * C1 / 3 + 2 * CB(B1) / 27;
+
+    const auto DELT = 18 * B1 * C1 * D1 - 4 * CB(B1) * D1 + SQ(B1 * C1);
+    const auto DELV = -4 * CB(C1) - 27 * SQ(D1);
+    const auto DEL = DELT + DELV;
+
+    T Y;
+    if (DEL < 0)
+    {
+        const auto RS = std::abs(CB(P / 3) + SQ(Q / 2));
+        auto A = -Q / 2 + std::sqrt(RS);
+        auto W = -Q / 2 - std::sqrt(RS);
+        A = std::copysign(std::pow(std::abs(A), T{1} / 3), A);
+        W = std::copysign(std::pow(std::abs(W), T{1} / 3), W);
+        Y = A + W - B1 / 3;
+    }
+    else
+    {
+        const auto TN = std::sqrt(std::abs(-4 * P / 3));
+        auto COS3A = T{-0.5} * Q * std::pow(-3 / P, T{1.5});
+        if (std::abs(COS3A) > 1)
+            COS3A = std::copysign(T{1}, COS3A);
+        Y = TN * std::cos(std::acos(COS3A) / 3) - B1 / 3;
+    }
+
+    auto A2 = SQ(B) / 4 - C + Y;
+    const auto B2 = B * Y / 2 - D;
+    const auto C2 = SQ(Y) / 4 - E;
+
+    T DX1, DX2, DEL1, DEL2;
+    if (A2 == 0)
+    {
+        DEL1 = SQ(B / 2) - 4 * (Y / 2 - std::sqrt(C2));
+        DEL2 = SQ(B / 2) - 4 * (Y / 2 + std::sqrt(C2));
+        DX1 = B / 2;
+        DX2 = B / 2;
+    }
+    else
+    {
+        A2 = std::abs(A2);
+        const auto AM = std::sqrt(A2);
+        const auto AN = B2 / (2 * AM);
+        DX1 = B / 2 - AM;
+        DX2 = B / 2 + AM;
+        DEL1 = SQ(B / 2 - AM) - 4 * (Y / 2 - AN);
+        DEL2 = SQ(B / 2 + AM) - 4 * (Y / 2 + AN);
+    }
+
+    if (DEL1 >= 0)
+    {
+        root[NI++] = -DX1 / 2 + std::sqrt(DEL1) / 2;
+        root[NI++] = -DX1 / 2 - std::sqrt(DEL1) / 2;
+    }
+    if (DEL2 >= 0)
+    {
+        root[NI++] = -DX2 / 2 + std::sqrt(DEL2) / 2;
+        root[NI++] = -DX2 / 2 - std::sqrt(DEL2) / 2;
+    }
+    return NI;
+}
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    // Normalize in units of a.
+    constexpr double A = 1;
+    constexpr double B = ell.b / ell.a;
+    const auto X0 = x / ell.a;
+    const auto Y0 = y / ell.a;
+    const auto Z0 = z / ell.a;
+
+    // the coefficients of the quartic (7) in ascending order
+    double R[5];
+    R[4] = 1 / SQ(A * B);
+    R[3] = -2 * (1 / SQ(A) + 1 / SQ(B));
+    R[2] = 4 + SQ(B / A) + SQ(A / B) - SQ(X0 / B) - SQ(Y0 / B) - SQ(Z0 / A);
+    R[1] = 2 * (SQ(X0) + SQ(Y0) + SQ(Z0)) - 2 * (SQ(A) + SQ(B));
+    R[0] = SQ(A * B) - SQ(X0 * B) - SQ(Y0 * B) - SQ(Z0 * A);
+
+    double root[4];
+    const int NI = quart(R, root);
+
+    // Keep the point on the ellipsoid that is closest to the target.
+    double PS = 1E30;
+    double XJ = 0;
+    double YJ = 0;
+    double ZJ = 0;
+    for (int J = 0; J < NI; ++J)
+    {
+        const auto V = root[J];
+        const auto X2 = X0 * SQ(A) / (SQ(A) - V); // (8)
+        const auto Y2 = Y0 * SQ(A) / (SQ(A) - V); // (9)
+        const auto Z2 = Z0 * SQ(B) / (SQ(B) - V); // (10)
+        const auto XA = -X0 * V / (SQ(A) - V);
+        const auto YA = -Y0 * V / (SQ(A) - V);
+        const auto ZA = -Z0 * V / (SQ(B) - V);
+        const auto U = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
+        if (U > PS)
+            continue;
+        PS = U;
+        XJ = X2;
+        YJ = Y2;
+        ZJ = Z2;
+    }
+
+    const auto D = std::sqrt(SQ(XJ) + SQ(YJ));
+    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), Z0); // (14)
+
+#ifdef USE_CUSTOM_HT
+    const auto sin_lat = std::sin(lat_rad);
+    const auto EX = ell.a / std::sqrt(std::abs(1 - ell.e2 * SQ(sin_lat)));
+    if (std::abs(sin_lat) > 0.1)
+        ht = z / sin_lat - EX * (1 - ell.e2);
+    else if (std::abs(std::cos(lon_rad)) > 0.1)
+        ht = x / (std::cos(lat_rad) * std::cos(lon_rad)) - EX;
+    else
+        ht = y / (std::cos(lat_rad) * std::sin(lon_rad)) - EX;
+#else
+    ht = ell.get_ht(w, z, lat_rad);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 77;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Hedgley 1976 (c.h.)",
+    /*.algo_author                 =*/ "D. R. Hedgley, Jr.",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "Fortran",
+    /*.url                         =*/ "https://ntrs.nasa.gov/citations/19760012748",
+    /*.citation                    =*/ R"(Hedgley, D. R., Jr. (1976). An exact transformation from geocentric to geodetic coordinates for nonzero altitudes (NASA Technical Report R-458). NASA Flight Research Center.)"
+);
+
+#undef USE_CUSTOM_HT
+}
+// }}}
+
 namespace heikkinen_1982
 // {{{
 {

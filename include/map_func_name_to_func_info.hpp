@@ -53,6 +53,8 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"halley_x2", halley_x2::func_info},
 {"halley_quick_x1", halley_quick_x1::func_info},
 {"halley_quick_x2", halley_quick_x2::func_info},
+{"hedgley_1976", hedgley_1976::func_info},
+{"hedgley_1976_customht", hedgley_1976_customht::func_info},
 {"heikkinen_1982", heikkinen_1982::func_info},
 {"heikkinen_1982_customht", heikkinen_1982_customht::func_info},
 {"householder_x1", householder_x1::func_info},
