@@ -8,7 +8,7 @@
 
 __author__ = 'Steven Ward'
 __license__ = 'MPL-2.0'
-__version__ = '2026-12-11'
+__version__ = '2026-12-13'
 
 import argparse
 import csv
