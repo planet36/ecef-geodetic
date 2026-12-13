@@ -7038,16 +7038,8 @@ COMMON_FIRST_DECLS
 
     lat_rad = std::asin(sin_lat);
 
-    //ht = ell.get_ht(w, z, lat_rad);
     const auto cos_lat = cos_from_sin(sin_lat);
     ht = ell.get_ht(w, z, sin_lat, cos_lat);
-/*
-#ifdef USE_CUSTOM_HT
-    const auto Rn = ell.get_Rn(sin_lat);
-    ht = (std::abs(z) + w * Rn * std::cos(lat_rad + (1 - ell.e2)) * std::abs(sin_lat)) / (std::cos(lat_rad) + std::abs(sin_lat));
-#else
-#endif
-*/
 }
 constexpr int line_end = __LINE__;
 
