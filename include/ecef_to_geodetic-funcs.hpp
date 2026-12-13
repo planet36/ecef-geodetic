@@ -4993,7 +4993,6 @@ COMMON_FIRST_DECLS
     const auto r = std::sqrt(w2 + z2);
 
     double ze = 0;
-    //double we = 0;
     double we_N = 0;
     double m = 0;
     double n = 0;
@@ -5011,7 +5010,7 @@ COMMON_FIRST_DECLS
     r_ = m * m + n * n / (1 - ell.e2);
     s = m * w + n * z / (1 - ell.e2);
     t = w2 + z2 / (1 - ell.e2) - ell.a2;
-    ht = (s - std::sqrt(std::abs(s * s - r_ * t))) / r_;
+    ht = (s - std::sqrt(s * s - r_ * t)) / r_;
 
     // (i = 1)
     ze = z - n * ht;
@@ -5022,12 +5021,11 @@ COMMON_FIRST_DECLS
     r_ = m * m + n * n / (1 - ell.e2);
     s = m * w + n * z / (1 - ell.e2);
     t = w2 + z2 / (1 - ell.e2) - ell.a2;
-    ht = (s - std::sqrt(std::abs(s * s - r_ * t))) / r_;
+    ht = (s - std::sqrt(s * s - r_ * t)) / r_;
 
     ze = z - n * ht;
     sin_lat = z + ell.ep2 * ze;
     cos_lat = w;
-    //normalize(cos_lat, sin_lat);
 
     lat_rad = std::atan2(sin_lat, cos_lat);
 }
