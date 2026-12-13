@@ -80,11 +80,12 @@ CROWDING_RADIUS_PT = 150
 # Fixed placements for labels that the search leaves next to another point, with the direction,
 # alignment, and distance in the forms above.  These labels are placed before the others.
 LABEL_OVERRIDES: dict[str, tuple[tuple[int, int], HAlign, VAlign, int]] = {
-    'Bowring 1976': ((0, 1), 'center', 'bottom', 8),
+    'Bowring 1976': ((-1, 1), 'right', 'bottom', 20),
     'Bowring 1985': ((1, -1), 'left', 'top', 8),
     'Bowring-Toms 1995': ((-1, -2), 'right', 'top', 16),
     'Fukushima 2006': ((0, 1), 'center', 'bottom', 50),
     'Fukushima 2006 (c.h.)': ((1, 0), 'left', 'center', 8),
+    'Getchell 1972': ((-1, 1), 'right', 'bottom', 20),
     'Halley': ((1, 0), 'left', 'center', 8),
     'Halley quick': ((-1, 1), 'right', 'bottom', 8),
     'Heikkinen 1982': ((-1, -1), 'right', 'top', 8),
@@ -96,7 +97,7 @@ LABEL_OVERRIDES: dict[str, tuple[tuple[int, int], HAlign, VAlign, int]] = {
     'Newton-Raphson quick': ((1, 1), 'left', 'center', 8),
     'Schroder': ((-1, 1), 'right', 'bottom', 20),
     'Schroder quick': ((1, -1), 'left', 'top', 8),
-    'Shu 2010 (c.h.)': ((0, 1), 'left', 'bottom', 20),
+    'Shu 2010 (c.h.)': ((1, -1), 'left', 'top', 8),
     'Vermeille 2011': ((0, -1), 'center', 'top', 20),
     'Vermeille 2011 (c.h.)': ((1, 0), 'left', 'center', 8),
     'Zhang 2005': ((0, -1), 'center', 'top', 8),
