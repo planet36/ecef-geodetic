@@ -975,8 +975,7 @@ const auto func_info = func_info_t(
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
     /*.url                         =*/ "https://www.researchgate.net/publication/226311152_Fast_transform_from_geocentric_to_geodetic_coordinates",
-    /*.citation                    =*/ R"(Fukushima, T. Journal of Geodesy (1999) 73: 603. https://doi.org/10.1007/s001900050271
-https://link.springer.com/article/10.1007/s001900050271)"
+    /*.citation                    =*/ R"(Fukushima, T. Fast transform from geocentric to geodetic coordinates. Journal of Geodesy 73, 603–610 (1999). https://doi.org/10.1007/s001900050271)"
 );
 
 }
@@ -1082,8 +1081,7 @@ const auto func_info = func_info_t(
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
     /*.url                         =*/ "https://www.researchgate.net/publication/226311152_Fast_transform_from_geocentric_to_geodetic_coordinates",
-    /*.citation                    =*/ R"(Fukushima, T. Journal of Geodesy (1999) 73: 603. https://doi.org/10.1007/s001900050271
-https://link.springer.com/article/10.1007/s001900050271)"
+    /*.citation                    =*/ R"(Fukushima, T. Fast transform from geocentric to geodetic coordinates. Journal of Geodesy 73, 603–610 (1999). https://doi.org/10.1007/s001900050271)"
 );
 
 }
@@ -1190,8 +1188,7 @@ const auto func_info = func_info_t(
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
     /*.url                         =*/ "https://www.researchgate.net/publication/226311152_Fast_transform_from_geocentric_to_geodetic_coordinates",
-    /*.citation                    =*/ R"(Fukushima, T. Journal of Geodesy (1999) 73: 603. https://doi.org/10.1007/s001900050271
-https://link.springer.com/article/10.1007/s001900050271)"
+    /*.citation                    =*/ R"(Fukushima, T. Fast transform from geocentric to geodetic coordinates. Journal of Geodesy 73, 603–610 (1999). https://doi.org/10.1007/s001900050271)"
 );
 
 #undef USE_CUSTOM_HT
@@ -1299,8 +1296,7 @@ const auto func_info = func_info_t(
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
     /*.url                         =*/ "https://www.researchgate.net/publication/226311152_Fast_transform_from_geocentric_to_geodetic_coordinates",
-    /*.citation                    =*/ R"(Fukushima, T. Journal of Geodesy (1999) 73: 603. https://doi.org/10.1007/s001900050271
-https://link.springer.com/article/10.1007/s001900050271)"
+    /*.citation                    =*/ R"(Fukushima, T. Fast transform from geocentric to geodetic coordinates. Journal of Geodesy 73, 603–610 (1999). https://doi.org/10.1007/s001900050271)"
 );
 
 #undef USE_CUSTOM_HT
@@ -4049,7 +4045,7 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/19740021140.pdf",
+    /*.url                         =*/ "https://ntrs.nasa.gov/citations/19740021140",
     /*.citation                    =*/ R"(Derivation of Transformation Formulas Between Geocentric and Geodetic Coordinates for Nonzero Altitudes
 By Sheila Ann T. Long
 Langley Research Center
@@ -4993,8 +4989,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://link.springer.com/article/10.1007/BF02522075",
-    /*.citation                    =*/ R"(Paul, M.K. Bull. Geodesique (1973) 108: 135. https://doi.org/10.1007/BF02522075)");
+    /*.url                         =*/ "https://doi.org/10.1007/BF02522075",
+    /*.citation                    =*/ R"(Paul, M.K. A note on computation of Geodetic coordinates from geocentric (Cartesian) coordinates. Bull. Geodesique 108, 135–139 (1973). https://doi.org/10.1007/BF02522075)");
 
 }
 // }}}
@@ -5068,9 +5064,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/226563131_Iterative_vector_methods_for_computing_geodetic_latitude_and_height_from_rectangular_coordinates",
-    /*.citation                    =*/ R"(Pollard, J. (2002). Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy. 76. 36-40. 10.1007/s001900100220.
-https://link.springer.com/article/10.1007%2Fs001900100220)"
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
 );
 
 }
@@ -5126,9 +5121,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/226563131_Iterative_vector_methods_for_computing_geodetic_latitude_and_height_from_rectangular_coordinates",
-    /*.citation                    =*/ R"(Pollard, J. (2002). Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy. 76. 36-40. 10.1007/s001900100220.
-https://link.springer.com/article/10.1007%2Fs001900100220)"
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
 );
 
 }
@@ -5184,9 +5178,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/226563131_Iterative_vector_methods_for_computing_geodetic_latitude_and_height_from_rectangular_coordinates",
-    /*.citation                    =*/ R"(Pollard, J. (2002). Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy. 76. 36-40. 10.1007/s001900100220.
-https://link.springer.com/article/10.1007%2Fs001900100220)"
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
 );
 
 }
@@ -5250,9 +5243,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/226563131_Iterative_vector_methods_for_computing_geodetic_latitude_and_height_from_rectangular_coordinates",
-    /*.citation                    =*/ R"(Pollard, J. (2002). Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy. 76. 36-40. 10.1007/s001900100220.
-https://link.springer.com/article/10.1007%2Fs001900100220)"
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
 );
 
 }
@@ -5316,9 +5308,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/226563131_Iterative_vector_methods_for_computing_geodetic_latitude_and_height_from_rectangular_coordinates",
-    /*.citation                    =*/ R"(Pollard, J. (2002). Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy. 76. 36-40. 10.1007/s001900100220.
-https://link.springer.com/article/10.1007%2Fs001900100220)"
+    /*.url                         =*/ "https://doi.org/10.1007/s001900100220",
+    /*.citation                    =*/ R"(Pollard, J. Iterative vector methods for computing geodetic latitude and height from rectangular coordinates. Journal of Geodesy 76, 36–40 (2002). https://doi.org/10.1007/s001900100220)"
 );
 
 }
@@ -7008,7 +6999,7 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/246433285_Improved_Method_for_Calculating_Exact_Geodetic_Latitude_and_Altitude_Revisited",
+    /*.url                         =*/ "https://doi.org/10.2514/2.4534",
     /*.citation                    =*/ R"(Sofair, I. (2000). Improved Method for Calculating Exact Geodetic Latitude and Altitude Revisited. Journal of Guidance Control and Dynamics - J GUID CONTROL DYNAM. 23. 369-369. 10.2514/2.4534.)"
 );
 
@@ -7089,8 +7080,8 @@ const auto func_info = func_info_t(
     /*.code_copyright              =*/ "Steven Ward",
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
-    /*.url                         =*/ "https://www.researchgate.net/publication/3709199_An_exact_conversion_from_an_Earth-centered_coordinate_system_to_latitude_longitude_and_altitude",
-    /*.citation                    =*/ R"(Sudano, John. (1997). An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude. 646 - 650 vol.2. 10.1109/NAECON.1997.622711.)"
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
 );
 
 }
