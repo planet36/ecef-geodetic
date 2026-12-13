@@ -2583,7 +2583,6 @@ COMMON_FIRST_DECLS
     auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
     auto cos_lat = c * cos_lat_lat_ - s * sin_lat_lat_;
 
-    // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
     lat_rad = std::atan2(sin_lat, cos_lat);
 
 #ifdef USE_CUSTOM_HT
@@ -2639,7 +2638,6 @@ COMMON_FIRST_DECLS
     auto sin_lat = s * cos_lat_lat_ + c * sin_lat_lat_;
     auto cos_lat = c * cos_lat_lat_ - s * sin_lat_lat_;
 
-    // SDW: The original negates sin_lat when z < 0, but s already has the sign of z.
     lat_rad = std::atan2(sin_lat, cos_lat);
 
 #ifdef USE_CUSTOM_HT
