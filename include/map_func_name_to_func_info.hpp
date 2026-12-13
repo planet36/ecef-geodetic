@@ -64,6 +64,7 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"lin_wang_1995_customht_x1", lin_wang_1995_customht_x1::func_info},
 {"lin_wang_1995_customht_x2", lin_wang_1995_customht_x2::func_info},
 {"long_1974", long_1974::func_info},
+{"long_1974_customht", long_1974_customht::func_info},
 {"naive_I_x1", naive_I_x1::func_info},
 {"naive_I_x2", naive_I_x2::func_info},
 {"naive_II_x1", naive_II_x1::func_info},

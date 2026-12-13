@@ -4022,7 +4022,12 @@ COMMON_FIRST_DECLS
     lat_rad = lat_c + ell.f * std::sin(2 * lat_c) / r + ell.f * ell.f *
               ((1 / r2 - 1 / (4 * r)) * std::sin(4 * lat_c)); // equation (36)
 
+#ifdef USE_CUSTOM_HT
+    ht = ell.a * ((r - 1) + ell.f * (1 - std::cos(2 * lat_c)) / 2 + ell.f * ell.f *
+         (1 / (4 * r) - 1 / 16.0) * (1 - std::cos(4 * lat_c))); // equation (46)
+#else
     ht = ell.get_ht(w, z, lat_rad);
+#endif
 }
 constexpr int line_end = __LINE__;
 
@@ -4045,6 +4050,56 @@ Langley Research Center
 NASA Technical Note TN D-7522)"
 );
 
+}
+// }}}
+
+namespace long_1974_customht
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    const auto r = std::sqrt(w2 + z2) / ell.a; // geocentric distance, units of a
+    const auto r2 = r * r;
+    const auto lat_c = std::atan2(z, w); // geocentric latitude
+
+    lat_rad = lat_c + ell.f * std::sin(2 * lat_c) / r + ell.f * ell.f *
+              ((1 / r2 - 1 / (4 * r)) * std::sin(4 * lat_c)); // equation (36)
+
+#ifdef USE_CUSTOM_HT
+    ht = ell.a * ((r - 1) + ell.f * (1 - std::cos(2 * lat_c)) / 2 + ell.f * ell.f *
+         (1 / (4 * r) - 1 / 16.0) * (1 - std::cos(4 * lat_c))); // equation (46)
+#else
+    ht = ell.get_ht(w, z, lat_rad);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Long 1974 (c.h.)",
+    /*.algo_author                 =*/ "S. Long",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://ntrs.nasa.gov/citations/19740021140",
+    /*.citation                    =*/ R"(Derivation of Transformation Formulas Between Geocentric and Geodetic Coordinates for Nonzero Altitudes
+By Sheila Ann T. Long
+Langley Research Center
+NASA Technical Note TN D-7522)"
+);
+
+#undef USE_CUSTOM_HT
 }
 // }}}
 
