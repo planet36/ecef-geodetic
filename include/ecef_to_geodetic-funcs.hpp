@@ -2615,7 +2615,7 @@ const auto func_info = func_info_t(
     /*.license                     =*/ "MPL-2.0",
     /*.orig_impl_lang              =*/ "None",
     /*.url                         =*/ "None",
-    /*.citation                    =*/ R"(R. H. Gersten, "Geodetic Sub-Latitude and Altitude of a Space Vehicle", Journal of the Astronautical Sciences, Vol. 3, No. 1, Spring 1961, pp. 28-29)"
+    /*.citation                    =*/ R"(R. H. Gersten, "Geodetic Sub-Latitude and Altitude of a Space Vehicle," Journal of the Astronautical Sciences, Vol. 8, No. 1, Spring 1961, pp. 28-29.)"
 );
 
 }
