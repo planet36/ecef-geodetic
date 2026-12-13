@@ -4023,13 +4023,6 @@ COMMON_FIRST_DECLS
               ((1 / r2 - 1 / (4 * r)) * std::sin(4 * lat_c)); // equation (36)
 
     ht = ell.get_ht(w, z, lat_rad);
-/*
-#ifdef USE_CUSTOM_HT
-    ht = (r - 1) + ell.f * (1 - std::cos(2 * lat_c)) / 2 + ell.f * ell.f *
-         ((1 / (4 * r) - 1 / 16.0)) * (1 - std::cos(4 * lat_c)); // equation (46)
-#else
-#endif
-*/
 }
 constexpr int line_end = __LINE__;
 
