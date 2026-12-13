@@ -7046,7 +7046,13 @@ COMMON_FIRST_DECLS
     lat_rad = std::asin(sin_lat);
 
     const auto cos_lat = cos_from_sin(sin_lat);
+#ifdef USE_CUSTOM_HT
+    const auto abs_sin_lat = std::abs(sin_lat);
+    ht = (std::abs(z) + w - ell.get_Rn(sin_lat) * (cos_lat + (1 - ell.e2) * abs_sin_lat)) /
+         (cos_lat + abs_sin_lat); // (7)
+#else
     ht = ell.get_ht(w, z, sin_lat, cos_lat);
+#endif
 }
 constexpr int line_end = __LINE__;
 
@@ -7066,6 +7072,94 @@ const auto func_info = func_info_t(
     /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
 );
 
+}
+// }}}
+
+namespace sudano_1997_customht
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    const auto w4 = w2 * w2;
+    const auto z4 = z2 * z2;
+
+    const auto a2 = ell.a2;
+    const auto e2 = ell.e2;
+    const auto a4 = a2 * a2;
+
+    const auto a_0 = z4;
+    const auto a_1 = -2 * ell.a2 * SQ(e2) * z2 - 2 * w2 * z2 - 2 * z4 - 2 * e2 * z4;
+    // SDW: The paper's a_2 has -2 * a2 * e2 * w2, which doesn't follow from (13).
+    const auto a_2 = a4 * POW4(e2) - 2 * a2 * SQ(e2) * w2 + w4 + 4 * a2 * SQ(e2) * z2
+        + 2 * a2 * CB(e2) * z2 + 2 * w2 * z2 + 4 * e2 * w2 * z2 + z4 + 4 * e2 * z4
+        + SQ(e2) * z4;
+    const auto a_3 = -2 * a4 * POW4(e2) + 2 * a2 * SQ(e2) * w2 + 2 * a2 * CB(e2) * w2 - 2 * e2 * w4
+        -2 * a2 * SQ(e2) * z2 - 4 * a2 * CB(e2) * z2 - 4 * e2 * w2 * z2 - 2 * SQ(e2) * w2 * z2
+        -2 * e2 * z4 - 2 * SQ(e2) * z4;
+    const auto a_4 = a4 * POW4(e2) - 2 * a2 * CB(e2) * w2 + SQ(e2) * w4 + 2 * a2 * CB(e2) * z2
+        + 2 * SQ(e2) * w2 * z2 + SQ(e2) * z4;
+
+    const auto b_1 = 2 * CB(a_2) - 9 * a_1 * a_2 * a_3 + 27 * a_0 * SQ(a_3) + 27 * SQ(a_1) * a_4 - 72 * a_0 * a_2 * a_4;
+    const auto b_2 = SQ(a_2) - 3 * a_1 * a_3 + 12 * a_0 * a_4;
+    const auto b_3 = std::cbrt(b_1 + std::sqrt(SQ(b_1) - 4 * CB(b_2)));
+
+    // SDW: In b_4 and b_5, the paper writes cbrt(2 * b_2) for cbrt(2) * b_2 and
+    // 3 * cbrt(2 * a_4) for 3 * cbrt(2) * a_4.  It also gives the cbrt(2) * b_2 term of b_5 a
+    // plus sign.  These follow the general solution of the quartic instead.
+    constexpr auto cbrt2 = std::cbrt(2.0);
+    const auto b_4 = std::sqrt(
+            SQ(a_3) / (4 * SQ(a_4))
+            - 2 * a_2 / (3 * a_4)
+            + cbrt2 * b_2 / (3 * a_4 * b_3)
+            + b_3 / (3 * cbrt2 * a_4));
+    const auto b_5 = SQ(a_3) / (2 * SQ(a_4))
+        - 4 * a_2 / (3 * a_4)
+        - cbrt2 * b_2 / (3 * a_4 * b_3)
+        - b_3 / (3 * cbrt2 * a_4)
+        + (CB(a_3) - 4 * a_2 * a_3 * a_4 + 8 * a_1 * SQ(a_4)) / (4 * CB(a_4) * b_4);
+
+    const auto s2 = std::sqrt(b_5) / 2 - a_3 / (4 * a_4) - b_4 / 2;
+    auto sin_lat = std::sqrt(s2);
+
+    if (z < 0)
+        sin_lat = -sin_lat;
+
+    lat_rad = std::asin(sin_lat);
+
+    const auto cos_lat = cos_from_sin(sin_lat);
+#ifdef USE_CUSTOM_HT
+    const auto abs_sin_lat = std::abs(sin_lat);
+    ht = (std::abs(z) + w - ell.get_Rn(sin_lat) * (cos_lat + (1 - ell.e2) * abs_sin_lat)) /
+         (cos_lat + abs_sin_lat); // (7)
+#else
+    ht = ell.get_ht(w, z, sin_lat, cos_lat);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Sudano 1997 (c.h.)",
+    /*.algo_author                 =*/ "J. Sudano",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
+);
+
+#undef USE_CUSTOM_HT
 }
 // }}}
 
@@ -7097,7 +7191,13 @@ COMMON_FIRST_DECLS_CHECKED
     lat_rad = std::asin(s); // (A-9)
 
     const auto cos_lat = cos_from_sin(s);
+#ifdef USE_CUSTOM_HT
+    const auto abs_s = std::abs(s);
+    ht = (std::abs(z) + w - ell.get_Rn(s) * (cos_lat + (1 - ell.e2) * abs_s)) /
+         (cos_lat + abs_s); // (7)
+#else
     ht = ell.get_ht(w, z, s, cos_lat);
+#endif
 }
 constexpr int line_end = __LINE__;
 
@@ -7148,7 +7248,13 @@ COMMON_FIRST_DECLS_CHECKED
     lat_rad = std::asin(s); // (A-9)
 
     const auto cos_lat = cos_from_sin(s);
+#ifdef USE_CUSTOM_HT
+    const auto abs_s = std::abs(s);
+    ht = (std::abs(z) + w - ell.get_Rn(s) * (cos_lat + (1 - ell.e2) * abs_s)) /
+         (cos_lat + abs_s); // (7)
+#else
     ht = ell.get_ht(w, z, s, cos_lat);
+#endif
 }
 constexpr int line_end = __LINE__;
 
@@ -7168,6 +7274,124 @@ const auto func_info = func_info_t(
     /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
 );
 
+}
+// }}}
+
+namespace sudano_1997_customht_x1
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int max_iterations = 1;
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS_CHECKED
+
+    // SDW: The checked prologue handles the axis of rotation, where (A-6) and (A-7) are 0/0.
+    auto s = std::sin(std::atan(z / ((1 - ell.e2) * w))); // (A-2), (A-3)
+
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        // SDW: (A-4) has a / sqrt(1 - s^2), which omits e^2.
+        const auto Rn = ell.get_Rn(s); // (A-4)
+        const auto c = std::sqrt(1 - s * s); // (A-5)
+        const auto N = c * c * ((z + ell.e2 * Rn * s) * c - w * s); // (A-6)
+        const auto D = c * c * c * (ell.e2 * Rn / (1 - ell.e2 * s * s)) - w; // (A-7)
+        s -= N / D; // (A-8)
+    }
+
+    lat_rad = std::asin(s); // (A-9)
+
+    const auto cos_lat = cos_from_sin(s);
+#ifdef USE_CUSTOM_HT
+    const auto abs_s = std::abs(s);
+    ht = (std::abs(z) + w - ell.get_Rn(s) * (cos_lat + (1 - ell.e2) * abs_s)) /
+         (cos_lat + abs_s); // (7)
+#else
+    ht = ell.get_ht(w, z, s, cos_lat);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ true,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Sudano 1997 (c.h.) (x1)",
+    /*.algo_author                 =*/ "J. Sudano",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
+);
+
+#undef USE_CUSTOM_HT
+}
+// }}}
+
+namespace sudano_1997_customht_x2
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int max_iterations = 2;
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS_CHECKED
+
+    // SDW: The checked prologue handles the axis of rotation, where (A-6) and (A-7) are 0/0.
+    auto s = std::sin(std::atan(z / ((1 - ell.e2) * w))); // (A-2), (A-3)
+
+    for (int i = 1; i <= max_iterations; ++i)
+    {
+        // SDW: (A-4) has a / sqrt(1 - s^2), which omits e^2.
+        const auto Rn = ell.get_Rn(s); // (A-4)
+        const auto c = std::sqrt(1 - s * s); // (A-5)
+        const auto N = c * c * ((z + ell.e2 * Rn * s) * c - w * s); // (A-6)
+        const auto D = c * c * c * (ell.e2 * Rn / (1 - ell.e2 * s * s)) - w; // (A-7)
+        s -= N / D; // (A-8)
+    }
+
+    lat_rad = std::asin(s); // (A-9)
+
+    const auto cos_lat = cos_from_sin(s);
+#ifdef USE_CUSTOM_HT
+    const auto abs_s = std::abs(s);
+    ht = (std::abs(z) + w - ell.get_Rn(s) * (cos_lat + (1 - ell.e2) * abs_s)) /
+         (cos_lat + abs_s); // (7)
+#else
+    ht = ell.get_ht(w, z, s, cos_lat);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ true,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Sudano 1997 (c.h.) (x2)",
+    /*.algo_author                 =*/ "J. Sudano",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1109/NAECON.1997.622711",
+    /*.citation                    =*/ R"(J. J. Sudano, "An exact conversion from an Earth-centered coordinate system to latitude, longitude and altitude," Proceedings of the IEEE 1997 National Aerospace and Electronics Conference. NAECON 1997, Dayton, OH, USA, 1997, pp. 646-650 vol.2, doi: 10.1109/NAECON.1997.622711.)"
+);
+
+#undef USE_CUSTOM_HT
 }
 // }}}
 
