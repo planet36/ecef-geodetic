@@ -47,6 +47,8 @@ const std::map<std::string, func_info_t> map_func_name_to_func_info{
 {"getchell_1972_x2", getchell_1972_x2::func_info},
 {"getchell_1972_customht_x1", getchell_1972_customht_x1::func_info},
 {"getchell_1972_customht_x2", getchell_1972_customht_x2::func_info},
+{"getchell_1972_series", getchell_1972_series::func_info},
+{"getchell_1972_series_customht", getchell_1972_series_customht::func_info},
 {"halley_x1", halley_x1::func_info},
 {"halley_x2", halley_x2::func_info},
 {"halley_quick_x1", halley_quick_x1::func_info},

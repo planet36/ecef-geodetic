@@ -2909,6 +2909,112 @@ const auto func_info = func_info_t(
 }
 // }}}
 
+namespace getchell_1972_series
+// {{{
+{
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    // The squares of the paper's x and y, which are in units of a
+    const auto x2_ = w2 / ell.a2;
+    const auto y2_ = z2 / ell.a2;
+    const auto v2 = (1 - ell.e2) * y2_;
+
+    const auto t = ell.e2 / std::sqrt(x2_ + v2);
+    const auto c = x2_ / (x2_ + v2);
+
+    // zeta is the paper's z.
+    const auto zeta = 1 + t + c * SQ(t) + (5 * SQ(c) - 3 * c) * CB(t) / 2 +
+                      (2 * c - 9 * SQ(c) + 8 * CB(c)) * POW4(t); // (11)
+
+    lat_rad = std::atan2(z * zeta, w); // (7)
+
+#ifdef USE_CUSTOM_HT
+    ht = ell.a * (x2_ + y2_ * zeta - std::sqrt(x2_ + v2 * zeta * zeta)) /
+         std::sqrt(x2_ + y2_ * zeta * zeta); // (9)
+#else
+    ht = ell.get_ht(w, z, lat_rad);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Getchell 1972 series",
+    /*.algo_author                 =*/ "B. C. Getchell",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1007/BF01228431",
+    /*.citation                    =*/ R"(Getchell, B.C. Geodetic latitude and altitude from geocentric coordinates. Celestial Mechanics 5, 300–302 (1972). https://doi.org/10.1007/BF01228431)"
+);
+
+}
+// }}}
+
+namespace getchell_1972_series_customht
+// {{{
+{
+#define USE_CUSTOM_HT
+
+constexpr int line_begin = __LINE__;
+inline void ecef_to_geodetic(const double x, const double y, const double z,
+                             double& lat_rad, double& lon_rad, double& ht) noexcept
+{
+COMMON_FIRST_DECLS
+
+    // The squares of the paper's x and y, which are in units of a
+    const auto x2_ = w2 / ell.a2;
+    const auto y2_ = z2 / ell.a2;
+    const auto v2 = (1 - ell.e2) * y2_;
+
+    const auto t = ell.e2 / std::sqrt(x2_ + v2);
+    const auto c = x2_ / (x2_ + v2);
+
+    // zeta is the paper's z.
+    const auto zeta = 1 + t + c * SQ(t) + (5 * SQ(c) - 3 * c) * CB(t) / 2 +
+                      (2 * c - 9 * SQ(c) + 8 * CB(c)) * POW4(t); // (11)
+
+    lat_rad = std::atan2(z * zeta, w); // (7)
+
+#ifdef USE_CUSTOM_HT
+    ht = ell.a * (x2_ + y2_ * zeta - std::sqrt(x2_ + v2 * zeta * zeta)) /
+         std::sqrt(x2_ + y2_ * zeta * zeta); // (9)
+#else
+    ht = ell.get_ht(w, z, lat_rad);
+#endif
+}
+constexpr int line_end = __LINE__;
+
+constexpr int lines_extra = 0;
+
+const auto func_info = func_info_t(
+    /*.func                        =*/ ecef_to_geodetic,
+    /*.num_lines                   =*/ line_end - line_begin + lines_extra,
+    /*.needs_code_for_corner_cases =*/ false,
+    /*.ilog10_mean_dist_err        =*/ 99,
+    /*.display_name                =*/ "Getchell 1972 series (c.h.)",
+    /*.algo_author                 =*/ "B. C. Getchell",
+    /*.code_copyright              =*/ "Steven Ward",
+    /*.license                     =*/ "MPL-2.0",
+    /*.orig_impl_lang              =*/ "None",
+    /*.url                         =*/ "https://doi.org/10.1007/BF01228431",
+    /*.citation                    =*/ R"(Getchell, B.C. Geodetic latitude and altitude from geocentric coordinates. Celestial Mechanics 5, 300–302 (1972). https://doi.org/10.1007/BF01228431)"
+);
+
+#undef USE_CUSTOM_HT
+}
+// }}}
+
 namespace halley_x1
 // {{{
 {
