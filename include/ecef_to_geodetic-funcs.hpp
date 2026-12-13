@@ -2577,7 +2577,8 @@ COMMON_FIRST_DECLS
     const auto s = z / r;
 
     const auto cos_lat_lat_ = 1 - 0.5 * e_ * e_ * s * s * c * c;
-    const auto sin_lat_lat_ = s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
+    // SDW: The original lacks the factor e_, without which the angle isn't small.
+    const auto sin_lat_lat_ = e_ * s * c * (1 + e_ - (2 * e_ - 0.5 * ell.e2) * s * s);
 
     const auto s2 = s * cos_lat_lat_ + c * sin_lat_lat_;
     const auto c2 = c * cos_lat_lat_ - s * sin_lat_lat_;
