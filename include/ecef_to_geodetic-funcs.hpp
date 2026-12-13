@@ -7501,9 +7501,7 @@ COMMON_FIRST_DECLS
     ht += POW4(p) * h4;
     lat_c += POW4(p) * lat4;
 
-    // SDW: this is wrong
-    //lat_rad = std::atan2((1 - ell.f) * std::cos(lat_c), std::sin(lat_c));
-
+    // SDW: The paper's conversion, atan(cos(lat_c) / (a / b * sin(lat_c))), is inverted.
     auto sin_lat = std::sin(lat_c);
     auto cos_lat = std::cos(lat_c);
     cos_lat *= (1 - ell.f);
