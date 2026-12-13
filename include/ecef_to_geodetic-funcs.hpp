@@ -4926,20 +4926,17 @@ COMMON_FIRST_DECLS
 
     constexpr auto e4 = ell.e2 * ell.e2;
 
-    const auto alpha = (w2 + ell.a2 * e4) / (1 - ell.e2);
-    const auto alpha2 = alpha * alpha;
+    const auto alpha = (w2 + ell.a2 * e4) / (1 - ell.e2); // (5)
+    const auto beta = (w2 - ell.a2 * e4) / (1 - ell.e2); // (6)
 
-    const auto beta = (w2 - ell.a2 * e4) / (1 - ell.e2);
-    const auto beta2 = beta * beta;
-
-    const auto q = 1 + 13.5 * z2 * (alpha2 - beta2) / CB(beta + z2);
-    const auto sqrt_q2m1 = std::sqrt(q * q - 1 < 0 ? 0 : q * q - 1);
+    const auto q = 1 + 13.5 * z2 * (SQ(alpha) - SQ(beta)) / CB(z2 + beta); // (7)
+    const auto sqrt_q2m1 = std::sqrt(SQ(q) - 1 < 0 ? 0 : SQ(q) - 1);
     const auto u = std::cbrt(q + sqrt_q2m1) + std::cbrt(q - sqrt_q2m1);
-    const auto t = ((beta + z2) / 12) * u - beta / 6 + z2 / 12;
+    const auto t1 = (z2 + beta) / 12 * u - beta / 6 + z2 / 12; // (8)
 
-    auto sqrt_t = std::sqrt(std::abs(t));
-    auto sin_lat = z / 2 + sqrt_t +
-                   std::sqrt(z2 / 4 - beta / 2 - t + 0.25 * alpha * z / sqrt_t);
+    const auto sqrt_t1 = std::sqrt(std::abs(t1));
+    const auto rad = z2 / 4 - beta / 2 - t1 + alpha * z / (4 * sqrt_t1);
+    auto sin_lat = z / 2 + sqrt_t1 + std::sqrt(rad); // (9)
     auto cos_lat = w;
 
     lat_rad = std::atan2(sin_lat, cos_lat);
