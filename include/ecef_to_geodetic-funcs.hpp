@@ -4929,15 +4929,29 @@ COMMON_FIRST_DECLS
     const auto alpha = (w2 + ell.a2 * e4) / (1 - ell.e2); // (5)
     const auto beta = (w2 - ell.a2 * e4) / (1 - ell.e2); // (6)
 
-    const auto q = 1 + 13.5 * z2 * (SQ(alpha) - SQ(beta)) / CB(z2 + beta); // (7)
-    const auto c = std::cbrt(q + std::sqrt(SQ(q) - 1 < 0 ? 0 : SQ(q) - 1));
-    const auto t1 = (z2 + beta) / 12 * (c + 1 / c) - beta / 6 + z2 / 12; // (8)
-
-    // All three square roots in (9) have the same sign as z.
-    const auto sqrt_t1 = std::copysign(std::sqrt(std::abs(t1)), z);
-    const auto rad = z2 / 4 - beta / 2 - t1 + alpha * z / (4 * sqrt_t1);
-    auto sin_lat = z / 2 + sqrt_t1 + std::copysign(std::sqrt(rad), z); // (9)
+    // sin_lat and cos_lat are p tan(lat) and p, unnormalized
+    double sin_lat{};
     auto cos_lat = w;
+
+    // SDW: The paper uses (9') "when z/a is sufficiently small" and gives no threshold.  A
+    // threshold of 200 km gave the smallest mean error on geod.2d.region-all.txt.
+    if (std::abs(z) < 200'000)
+    {
+        const auto r = std::sqrt(SQ(alpha) - SQ(beta));
+        sin_lat = (alpha + beta + r) * z / (2 * beta) -
+                  r * SQ(alpha + r) * z2 * z / (4 * SQ(SQ(beta))); // (9')
+    }
+    else
+    {
+        const auto q = 1 + 13.5 * z2 * (SQ(alpha) - SQ(beta)) / CB(z2 + beta); // (7)
+        const auto c = std::cbrt(q + std::sqrt(SQ(q) - 1));
+        const auto t1 = (z2 + beta) / 12 * (c + 1 / c) - beta / 6 + z2 / 12; // (8)
+
+        // All three square roots in (9) have the same sign as z.
+        const auto sqrt_t1 = std::copysign(std::sqrt(t1), z);
+        const auto rad = z2 / 4 - beta / 2 - t1 + alpha * z / (4 * sqrt_t1);
+        sin_lat = z / 2 + sqrt_t1 + std::copysign(std::sqrt(rad), z); // (9)
+    }
 
     lat_rad = std::atan2(sin_lat, cos_lat);
 
