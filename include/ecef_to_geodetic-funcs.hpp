@@ -7069,6 +7069,13 @@ const auto func_info = func_info_t(
 }
 // }}}
 
+// Sudano (1997) solves a quartic in sin^2(lat) with the general solution of the quartic,
+// which loses most of its digits to cancellation in double.  Writing b_1^2 - 4 * b_2^3 in
+// factored form removes most of the non-finite results, but the mean error stays near 100 m.
+// The terms of b_4 and b_5 are about 1/e^4, and they cancel down to a root between 0 and 1.
+// So sudano_1997 and sudano_1997_customht stay inaccurate, and the Newton method of
+// Appendix A, in the sudano_1997_x2 functions, is the accurate form.
+
 namespace sudano_1997
 // {{{
 {
