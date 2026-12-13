@@ -93,10 +93,10 @@ auto cos_from_sin(const T sin_x) noexcept
 #define POW6(X) ((X) * (X) * (X) * (X) * (X) * (X))
 
 // common declarations for the ECEF-to-geodetic functions
-#define COMMON_FIRST_DECLS                  \
-    const auto w2 = x * x + y * y;          \
-    const auto w = std::sqrt(w2);           \
-    [[maybe_unused]] const auto z2 = z * z; \
+#define COMMON_FIRST_DECLS                         \
+    const auto w2 = x * x + y * y;                 \
+    [[maybe_unused]] const auto w = std::sqrt(w2); \
+    [[maybe_unused]] const auto z2 = z * z;        \
     lon_rad = std::atan2(y, x);
 
 // these are the lines in the common first decls
