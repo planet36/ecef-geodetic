@@ -3305,19 +3305,19 @@ inline void ecef_to_geodetic(const double x, const double y, const double z,
 COMMON_FIRST_DECLS
 
     // Normalize in units of a.
-    constexpr double A = 1;
-    constexpr double B = ell.b / ell.a;
-    const auto X0 = x / ell.a;
-    const auto Y0 = y / ell.a;
-    const auto Z0 = z / ell.a;
+    constexpr double a = 1;
+    constexpr double b = ell.b / ell.a;
+    const auto x0 = x / ell.a;
+    const auto y0 = y / ell.a;
+    const auto z0 = z / ell.a;
 
     // the coefficients of the quartic (7) in ascending order
     double R[5];
-    R[4] = 1 / SQ(A * B);
-    R[3] = -2 * (1 / SQ(A) + 1 / SQ(B));
-    R[2] = 4 + SQ(B / A) + SQ(A / B) - SQ(X0 / B) - SQ(Y0 / B) - SQ(Z0 / A);
-    R[1] = 2 * (SQ(X0) + SQ(Y0) + SQ(Z0)) - 2 * (SQ(A) + SQ(B));
-    R[0] = SQ(A * B) - SQ(X0 * B) - SQ(Y0 * B) - SQ(Z0 * A);
+    R[4] = 1 / SQ(a * b);
+    R[3] = -2 * (1 / SQ(a) + 1 / SQ(b));
+    R[2] = 4 + SQ(b / a) + SQ(a / b) - SQ(x0 / b) - SQ(y0 / b) - SQ(z0 / a);
+    R[1] = 2 * (SQ(x0) + SQ(y0) + SQ(z0)) - 2 * (SQ(a) + SQ(b));
+    R[0] = SQ(a * b) - SQ(x0 * b) - SQ(y0 * b) - SQ(z0 * a);
 
     double root[4];
     const int NI = quart(R, root);
@@ -3329,24 +3329,24 @@ COMMON_FIRST_DECLS
     double ZJ = 0;
     for (int J = 0; J < NI; ++J)
     {
-        const auto V = root[J];
-        const auto X2 = X0 * SQ(A) / (SQ(A) - V); // (8)
-        const auto Y2 = Y0 * SQ(A) / (SQ(A) - V); // (9)
-        const auto Z2 = Z0 * SQ(B) / (SQ(B) - V); // (10)
-        const auto XA = -X0 * V / (SQ(A) - V);
-        const auto YA = -Y0 * V / (SQ(A) - V);
-        const auto ZA = -Z0 * V / (SQ(B) - V);
-        const auto U = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
-        if (U > PS)
+        const auto alpha = root[J];
+        const auto x_2 = x0 * SQ(a) / (SQ(a) - alpha); // (8)
+        const auto y_2 = y0 * SQ(a) / (SQ(a) - alpha); // (9)
+        const auto z_2 = z0 * SQ(b) / (SQ(b) - alpha); // (10)
+        const auto XA = -x0 * alpha / (SQ(a) - alpha);
+        const auto YA = -y0 * alpha / (SQ(a) - alpha);
+        const auto ZA = -z0 * alpha / (SQ(b) - alpha);
+        const auto d = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
+        if (d > PS)
             continue;
-        PS = U;
-        XJ = X2;
-        YJ = Y2;
-        ZJ = Z2;
+        PS = d;
+        XJ = x_2;
+        YJ = y_2;
+        ZJ = z_2;
     }
 
     const auto D = std::sqrt(SQ(XJ) + SQ(YJ));
-    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), Z0); // (14)
+    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), z0); // (14)
 
 #ifdef USE_CUSTOM_HT
     const auto sin_lat = std::sin(lat_rad);
@@ -3472,19 +3472,19 @@ inline void ecef_to_geodetic(const double x, const double y, const double z,
 COMMON_FIRST_DECLS
 
     // Normalize in units of a.
-    constexpr double A = 1;
-    constexpr double B = ell.b / ell.a;
-    const auto X0 = x / ell.a;
-    const auto Y0 = y / ell.a;
-    const auto Z0 = z / ell.a;
+    constexpr double a = 1;
+    constexpr double b = ell.b / ell.a;
+    const auto x0 = x / ell.a;
+    const auto y0 = y / ell.a;
+    const auto z0 = z / ell.a;
 
     // the coefficients of the quartic (7) in ascending order
     double R[5];
-    R[4] = 1 / SQ(A * B);
-    R[3] = -2 * (1 / SQ(A) + 1 / SQ(B));
-    R[2] = 4 + SQ(B / A) + SQ(A / B) - SQ(X0 / B) - SQ(Y0 / B) - SQ(Z0 / A);
-    R[1] = 2 * (SQ(X0) + SQ(Y0) + SQ(Z0)) - 2 * (SQ(A) + SQ(B));
-    R[0] = SQ(A * B) - SQ(X0 * B) - SQ(Y0 * B) - SQ(Z0 * A);
+    R[4] = 1 / SQ(a * b);
+    R[3] = -2 * (1 / SQ(a) + 1 / SQ(b));
+    R[2] = 4 + SQ(b / a) + SQ(a / b) - SQ(x0 / b) - SQ(y0 / b) - SQ(z0 / a);
+    R[1] = 2 * (SQ(x0) + SQ(y0) + SQ(z0)) - 2 * (SQ(a) + SQ(b));
+    R[0] = SQ(a * b) - SQ(x0 * b) - SQ(y0 * b) - SQ(z0 * a);
 
     double root[4];
     const int NI = quart(R, root);
@@ -3496,24 +3496,24 @@ COMMON_FIRST_DECLS
     double ZJ = 0;
     for (int J = 0; J < NI; ++J)
     {
-        const auto V = root[J];
-        const auto X2 = X0 * SQ(A) / (SQ(A) - V); // (8)
-        const auto Y2 = Y0 * SQ(A) / (SQ(A) - V); // (9)
-        const auto Z2 = Z0 * SQ(B) / (SQ(B) - V); // (10)
-        const auto XA = -X0 * V / (SQ(A) - V);
-        const auto YA = -Y0 * V / (SQ(A) - V);
-        const auto ZA = -Z0 * V / (SQ(B) - V);
-        const auto U = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
-        if (U > PS)
+        const auto alpha = root[J];
+        const auto x_2 = x0 * SQ(a) / (SQ(a) - alpha); // (8)
+        const auto y_2 = y0 * SQ(a) / (SQ(a) - alpha); // (9)
+        const auto z_2 = z0 * SQ(b) / (SQ(b) - alpha); // (10)
+        const auto XA = -x0 * alpha / (SQ(a) - alpha);
+        const auto YA = -y0 * alpha / (SQ(a) - alpha);
+        const auto ZA = -z0 * alpha / (SQ(b) - alpha);
+        const auto d = std::sqrt(SQ(XA) + SQ(YA) + SQ(ZA));
+        if (d > PS)
             continue;
-        PS = U;
-        XJ = X2;
-        YJ = Y2;
-        ZJ = Z2;
+        PS = d;
+        XJ = x_2;
+        YJ = y_2;
+        ZJ = z_2;
     }
 
     const auto D = std::sqrt(SQ(XJ) + SQ(YJ));
-    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), Z0); // (14)
+    lat_rad = std::copysign(std::atan2(ZJ, D * (1 - ell.e2)), z0); // (14)
 
 #ifdef USE_CUSTOM_HT
     const auto sin_lat = std::sin(lat_rad);
