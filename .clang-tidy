@@ -63,6 +63,7 @@ Checks:
   - -readability-magic-numbers
   - -readability-math-missing-parentheses
   - -readability-named-parameter
+  - -readability-redundant-nested-if
   - -readability-use-concise-preprocessor-directives
 CheckOptions:
   # The default of 0.001 flags many literals that only happen to lie near a constant.
