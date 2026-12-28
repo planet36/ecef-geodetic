@@ -1,4 +1,4 @@
-# CLAUDE.md
+# ecef-geodetic
 
 ## What this repo is
 
