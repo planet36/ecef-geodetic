@@ -117,9 +117,8 @@ scalar ellipsoid math that `ecef-to-geodetic.py`, `geodetic-to-ecef.py`,
 
 ## Style
 
-This repo adopts these prose rules:
-
-@COMMENT-STYLE.md
+Before writing any prose, including code comments and chat replies, read @COMMENT-STYLE.md
+and follow its rules.
 
 Headers use Doxygen, and each source file and script carries SPDX license headers.
 
